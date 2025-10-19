@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hanzz Official</title>
+<style>
+  :root{
+    --bg:#000;
+    --card:rgba(255,255,255,0.04);
+    --muted:#bfc7cf;
+    --accent:#ffffff;
+    --btn-bg:#ffffff;
+    --btn-text:#000;
+  }
+  /* Reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    min-height:100vh;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background: #000;
+    color: #fff;
+    overflow:hidden;
+  }
+
+  /* animated gradient background layer */
+  .bg {
+    position:fixed;inset:0;z-index:0;
+    background: linear-gradient(120deg,#061124,#0b1a38 40%,#2b0b3a);
+    background-size:200% 200%;
+    animation: gradientMove 8s linear infinite;
+    filter: blur(18px) saturate(120%);
+    opacity:0.9;
+  }
+  @keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* particle canvas sits above bg */
+  #particle-canvas{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.9}
+
+  /* main UI container */
+  .wrap{
+    position:relative;z-index:2;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+  }
+  .content{
+    width:100%;
+    max-width:1100px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:center;
+    align-items:flex-start;
+    padding:28px;
+  }
+
+  h1{width:100%;text-align:center;font-size:22px;margin-bottom:6px;letter-spacing:0.6px;color:#fff;font-weight:600}
+
+  .card{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:12px;
+    padding:12px;
+    width:220px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:center;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+
+  .card h3{font-size:14px;margin:0;color:#fff;font-weight:600}
+  .card p{font-size:12px;color:var(--muted);margin:0;text-align:center}
+
+  .btn{
+    display:inline-block;
+    padding:6px 10px;
+    background:var(--btn-bg);
+    color:var(--btn-text);
+    border-radius:6px;
+    font-size:12px;
+    text-decoration:none;
+    font-weight:600;
+    border:1px solid rgba(0,0,0,0.08);
+  }
+
+  /* small layout tweaks */
+  .grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+
+  /* header text left top (bright & bold) */
+  .top-left{
+    position:fixed;left:18px;top:14px;z-index:3;
+    color:#ffffff;font-weight:700;font-size:13px;
+    letter-spacing:0.6px;
+  }
+
+  /* bell in bottom-right */
+  .bell{
+    position:fixed;right:18px;bottom:18px;z-index:3;
+    width:44px;height:44px;border-radius:10px;
+    display:grid;place-items:center;background:rgba(255,255,255,0.06);
+    box-shadow:0 6px 18px rgba(0,0,0,0.6);cursor:default;
+    animation: bellSwing 2s ease-in-out infinite;
+    transition:box-shadow .2s ease;
+    filter:drop-shadow(0 6px 18px rgba(0,0,0,0.6));
+  }
+  .bell:hover{box-shadow:0 10px 36px rgba(124,77,255,0.18)}
+
+  /* glow effect synced with swing */
+  .bell::after{
+    content:'';position:absolute;inset:0;border-radius:10px;
+    box-shadow:0 0 20px rgba(124,77,255,0.12);
+    opacity:0.6;mix-blend-mode:screen;pointer-events:none;
+    animation: bellGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes bellSwing{
+    0%{transform:translateY(0) rotate(-4deg)}
+    25%{transform:translateY(-4px) rotate(4deg)}
+    50%{transform:translateY(0) rotate(-2deg)}
+    75%{transform:translateY(-2px) rotate(3deg)}
+    100%{transform:translateY(0) rotate(-4deg)}
+  }
+  @keyframes bellGlow{
+    0%{box-shadow:0 0 6px rgba(124,77,255,0.06)}
+    50%{box-shadow:0 0 20px rgba(124,77,255,0.25)}
+    100%{box-shadow:0 0 6px rgba(124,77,255,0.06)}
+  }
+
+  /* responsive */
+  @media (max-width:720px){
+    .card{width:44%;min-width:160px}
+    h1{font-size:18px}
+  }
+  @media (max-width:420px){
+    .card{width:100%}
+    .content{padding:12px}
+    .top-left{left:12px;top:10px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="wrap">
+    <div class="top-left">Hanzz Official</div>
+    <div class="content" role="main" aria-label="Contact Hanzz">
+      <h1>Contact Hanzz</h1>
+      <div class="grid" role="list">
+        <article class="card" role="listitem">
+          <h3>WhatsApp (Chat)</h3>
+          <p>Chat Langsung Ke Nomor WhatsApp</p>
+          <a class="btn" href="https://wa.me/6285719801855" target="_blank" rel="noopener">Chat</a>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Nomor WhatsApp</h3>
+          <p>Panggil Atau Simpan Nomor</p>
+          <a class="btn" href="tel:+6285719801855">Panggil</a>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Channel WhatsApp</h3>
+          <p>Ikuti Channel Untuk Update</p>
+          <a class="btn" href="https://whatsapp.com/channel/0029VaW5peUJpe8kyiOHg32u" target="_blank" rel="noopener">Lihat Channel</a>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Telegram</h3>
+          <p>Chat Via Telegram</p>
+          <a class="btn" href="https://t.me/hanzXeon" target="_blank" rel="noopener">Chat</a>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Bot Telegram</h3>
+          <p>Interaksi Otomatis Lewat Bot</p>
+          <a class="btn" href="https://t.me/Dyft_bot" target="_blank" rel="noopener">Buka Bot</a>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>TikTok</h3>
+          <p>Lihat Profil TikTok</p>
+          <a class="btn" href="https://tiktok.com/@zynnxc_editz" target="_blank" rel="noopener">Lihat</a>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Email</h3>
+          <p>Kirim Email Resmi</p>
+          <a class="btn" href="mailto:hanzzleviathan123@gmail.com">Kirim</a>
+        </article>
+      </div>
+    </div>
+    <div class="bell" title="Notifications" aria-hidden>
+      <!-- simple bell SVG -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 22c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2z" fill="#fff" opacity="0.95"/>
+        <path d="M18 16v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 1 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#fff" opacity="0.95"/>
+      </svg>
+    </div>
+  </div>
+
+<script>
+// Particle system (canvas)
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+function rand(min, max){ return Math.random()*(max-min)+min; }
+
+function initParticles(count=80){
+  particles = [];
+  for(let i=0;i<count;i++){
+    particles.push({
+      x: Math.random()*w,
+      y: Math.random()*h,
+      r: rand(0.6,2.6),
+      vx: rand(-0.25,0.25),
+      vy: rand(-0.1,0.6),
+      alpha: rand(0.06,0.25),
+      ang: rand(0,Math.PI*2),
+      spin: rand(-0.01,0.01)
+    });
+  }
+}
+initParticles(120);
+
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  initParticles(Math.max(60, Math.floor(w*h/8000)));
+}
+window.addEventListener('resize', resize);
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(let p of particles){
+    p.x += p.vx;
+    p.y += p.vy + Math.sin(p.ang)*0.1;
+    p.ang += p.spin;
+    if(p.x < -20) p.x = w+20;
+    if(p.x > w+20) p.x = -20;
+    if(p.y > h+20) p.y = -30;
+    // draw glow particle
+    const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*8);
+    g.addColorStop(0, `rgba(255,255,255,${p.alpha})`);
+    g.addColorStop(0.6, `rgba(124,77,255,${p.alpha*0.18})`);
+    g.addColorStop(1, 'rgba(124,77,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+// subtle parallax on mouse move
+let mouse = {x:0,y:0};
+window.addEventListener('mousemove', (e)=>{
+  mouse.x = (e.clientX - w/2)/w*20;
+  mouse.y = (e.clientY - h/2)/h*20;
+  document.querySelector('.bg').style.transform = `translate(${mouse.x}px, ${mouse.y}px) scale(1.02)`;
+});
+
+// small accessibility: allow bell to be focusable (no action)
+const bell = document.querySelector('.bell');
+bell.setAttribute('tabindex','0');
+bell.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') e.preventDefault(); });
+
+// reduce motion preference
+const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+if(mq.matches){
+  document.querySelector('.bg').style.animation = 'none';
+  bell.style.animation = 'none';
+  canvas.style.opacity = '0.6';
+}
+</script>
+
+</body>
+</html>
